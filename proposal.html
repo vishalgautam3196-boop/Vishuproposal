@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Srishti ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.6em;
+  margin-bottom: 10px;
+}
+
+.typing {
+  font-size: 1.6em;
+  border-right: 3px solid #fff;
+  display: inline-block;
+  padding-right: 5px;
+  animation: blink 0.7s infinite;
+}
+
+p {
+  font-size: 1.1em;
+  max-width: 500px;
+  margin: 20px auto;
+  line-height: 1.6;
+}
+
+.signature {
+  margin-top: 25px;
+  font-size: 1.3em;
+  font-style: italic;
+}
+
+@keyframes blink {
+  0% { border-color: transparent; }
+  50% { border-color: #fff; }
+  100% { border-color: transparent; }
+}
+
+/* Falling hearts */
+.heart {
+  position: absolute;
+  top: -10px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+audio {
+  display: none;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-box {
+  background: #fff;
+  color: #ff4d6d;
+  padding: 30px;
+  border-radius: 15px;
+  font-size: 1.8em;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <!-- Replace MUSIC_LINK_HERE with a valid mp3 link of "I Wanna Be Yours" -->
+  <source src="MUSIC_LINK_HERE" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Hey Srishti 🌸</h1>
+  <div class="typing" id="typing"></div>
+
+  <p>
+    From the moment you came into my life, everything started feeling warmer,
+    softer, and more meaningful.  
+    Your smile feels like home, your words calm my heart,
+    and your presence makes ordinary days special 💗  
+    <br><br>
+    I don’t want perfection… I just want **you** —
+    your laughs, your moods, your dreams, your hand in mine.
+  </p>
+
+  <p style="font-size:1.3em;"><b>Will you be mine? 💍</b></p>
+
+  <div class="signature">— Yours, Vishu 💖</div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">I Love You Srishti ❤️</div>
+</div>
+
+<script>
+/* Typing effect */
+const text = "I Love You Srishti ❤️";
+let i = 0;
+function typingEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typingEffect, 120);
+  }
+}
+typingEffect();
+
+/* Popup */
+setTimeout(() => {
+  document.getElementById("popup").style.display = "flex";
+  setTimeout(() => {
+    document.getElementById("popup").style.display = "none";
+  }, 3000);
+}, 5000);
+
+/* Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
